@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Menu — Kitty's Pizzeria</title>
+  <meta name="description" content="Kitty's Pizzeria menu — Best pizza in the world." />
+  <link rel="icon" type="image/png" href="images/KittyPizzeriaIcon.png" />
+  <link rel="stylesheet" href="index.css" />
+  <link rel="stylesheet" href="menu.css" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Indie+Flower&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ============== NAVBAR ============== -->
+  <nav class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" aria-label="Kitty's Pizzeria home">
+        <img src="images/KittyPizzeriaLogo.png" alt="Kitty's Pizzeria" class="navbar-logo" />
+      </a>
+
+      <button class="menu-toggle" aria-label="Toggle menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+        ☰
+      </button>
+
+      <div class="nav-links">
+        <a href="index.html" data-i18n="nav.home">HOME</a>
+        <a class="active" href="#" data-i18n="nav.menu">MENU</a>
+        <a href="about.html" data-i18n="nav.about">ABOUT US</a>
+        <a href="contact.html" data-i18n="nav.contact">CONTACT</a>
+        <a href="delivery.html" data-i18n="nav.delivery">DELIVERY</a>
+
+        <div class="lang-switcher">
+          <button class="lang-button" data-lang-toggle aria-label="Change language">
+            <span data-lang-current>EN</span>
+          </button>
+          <div class="lang-menu">
+            <a data-lang-set="en"><span class="lang-code">EN</span> English</a>
+            <a data-lang-set="es"><span class="lang-code">ES</span> Español</a>
+            <a data-lang-set="lolcat"><span class="lang-code">LOL</span> LOLcat</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============== MENU HERO ============== -->
+  <section class="menu-hero">
+    <div class="container">
+      <span class="section-eyebrow" data-i18n="menu.hero.eyebrow">~ the full selection ~</span>
+      <h1 data-i18n="menu.hero.title">Our menu</h1>
+      <p data-i18n="menu.hero.subtitle">Every pizza is handmade with love, kneaded by little kitty paws.</p>
+    </div>
+  </section>
+
+  <!-- ============== FILTERS ============== -->
+  <div class="menu-filters">
+    <div class="container" style="display:flex; gap:var(--sp-2); justify-content:center; flex-wrap:wrap;">
+      <button class="filter-pill active" data-filter="all" data-i18n="menu.filter.all">ALL PIZZAS</button>
+      <button class="filter-pill" data-filter="classic" data-i18n="menu.filter.classic">CLASSICS</button>
+      <button class="filter-pill" data-filter="spicy" data-i18n="menu.filter.spicy">SPICY</button>
+      <button class="filter-pill" data-filter="veggie" data-i18n="menu.filter.veggie">VEGGIE</button>
+      <button class="filter-pill" data-filter="new" data-i18n="menu.filter.new">NEW</button>
+    </div>
+  </div>
+
+  <!-- ============== MENU GRID ============== -->
+  <section class="menu-section">
+    <div class="container">
+      <div class="menu-grid">
+
+        <article class="pizza-card" data-category="classic">
+          <span class="pizza-badge" data-i18n="pizza.margherita.badge">MOST POPULAR</span>
+          <div class="pizza-tags">
+            <span class="pizza-tag" data-i18n="tag.classic">CLASSIC</span>
+            <span class="pizza-tag veggie" data-i18n="tag.veggie">VEGGIE</span>
+          </div>
+          <h3 class="pizza-title" data-i18n="pizza.margherita.title">Margherita Pizza</h3>
+          <p class="pizza-desc" data-i18n="pizza.margherita.desc">
+            Classic pizza with tomato sauce, mozzarella, and fresh basil leaves.
+          </p>
+          <hr class="pizza-divider" />
+          <div class="pizza-price"><span class="currency">$</span>12.99</div>
+        </article>
+
+        <article class="pizza-card" data-category="classic spicy">
+          <span class="pizza-badge green" data-i18n="pizza.pepperoni.badge">CHEF'S CHOICE</span>
+          <div class="pizza-tags">
+            <span class="pizza-tag" data-i18n="tag.classic">CLASSIC</span>
+            <span class="pizza-tag spicy" data-i18n="tag.spicy">SPICY</span>
+          </div>
+          <h3 class="pizza-title" data-i18n="pizza.pepperoni.title">Pepperoni Pizza</h3>
+          <p class="pizza-desc" data-i18n="pizza.pepperoni.desc">
+            Topped with spicy pepperoni and stretchy mozzarella.
+          </p>
+          <hr class="pizza-divider" />
+          <div class="pizza-price"><span class="currency">$</span>14.99</div>
+        </article>
+
+        <article class="pizza-card" data-category="veggie">
+          <div class="pizza-tags">
+            <span class="pizza-tag veggie" data-i18n="tag.veggie">VEGGIE</span>
+          </div>
+          <h3 class="pizza-title" data-i18n="pizza.veggie.title">Veggie Pizza</h3>
+          <p class="pizza-desc" data-i18n="pizza.veggie.desc">
+            Loaded with the freshest vegetables and mozzarella.
+          </p>
+          <hr class="pizza-divider" />
+          <div class="pizza-price"><span class="currency">$</span>13.99</div>
+        </article>
+
+        <article class="pizza-card" data-category="new">
+          <span class="pizza-badge pink" data-i18n="pizza.cheeseburger.badge">NEW</span>
+          <div class="pizza-tags">
+            <span class="pizza-tag new" data-i18n="tag.new">NEW</span>
+          </div>
+          <h3 class="pizza-title" data-i18n="pizza.cheeseburger.title">Cheeseburger Pizza</h3>
+          <p class="pizza-desc" data-i18n="pizza.cheeseburger.desc">
+            Cheeseburger toppings on a pizza base.
+          </p>
+          <hr class="pizza-divider" />
+          <div class="pizza-price"><span class="currency">$</span>15.99</div>
+        </article>
+
+        <article class="pizza-card" data-category="classic">
+          <div class="pizza-tags">
+            <span class="pizza-tag" data-i18n="tag.classic">CLASSIC</span>
+          </div>
+          <h3 class="pizza-title" data-i18n="pizza.bbq.title">BBQ Chicken Pizza</h3>
+          <p class="pizza-desc" data-i18n="pizza.bbq.desc">
+            Grilled chicken, BBQ sauce, and red onions.
+          </p>
+          <hr class="pizza-divider" />
+          <div class="pizza-price"><span class="currency">$</span>17.99</div>
+        </article>
+
+        <article class="pizza-card" data-category="classic">
+          <span class="pizza-badge yellow" data-i18n="pizza.hawaiian.badge">DIVISIVE</span>
+          <div class="pizza-tags">
+            <span class="pizza-tag" data-i18n="tag.classic">CLASSIC</span>
+          </div>
+          <h3 class="pizza-title" data-i18n="pizza.hawaiian.title">Hawaiian Pizza</h3>
+          <p class="pizza-desc" data-i18n="pizza.hawaiian.desc">
+            A tropical delight with ham, pineapple, and mozzarella.
+          </p>
+          <hr class="pizza-divider" />
+          <div class="pizza-price"><span class="currency">$</span>17.99</div>
+        </article>
+
+      </div>
+
+      <!-- "Ver más pizzas" - link a delivery donde está el catálogo completo -->
+      <div class="see-more-pizzas">
+        <p data-i18n="menu.seemore.text">Looking for our Kitty Originals, dessert pizzas and more?</p>
+        <a href="delivery.html" class="btn btn-secondary see-more-btn" data-i18n="menu.seemore.btn">SEE ALL PIZZAS →</a>
+      </div>
+    </div>
+  </section>
+  <section class="menu-cta">
+    <div class="container">
+      <h2 data-i18n="menu.cta.title">Hungry yet?</h2>
+      <p data-i18n="menu.cta.subtitle">
+        Choose your favorite pizza and we'll bring it to your door — fast, hot, and ready to enjoy.
+      </p>
+      <div style="display:flex; gap: var(--sp-3); justify-content: center; flex-wrap: wrap;">
+        <a href="delivery.html" class="btn btn-primary" data-i18n="menu.cta.order">ORDER DELIVERY →</a>
+      </div>
+      <p style="margin-top: var(--sp-5); font-size: 0.95rem; opacity: 0.7;">
+        <span data-i18n="menu.cta.questions">Got questions? Visit our</span>
+        <a href="contact.html" style="color: var(--cheese-yellow-bright); text-decoration: underline;" data-i18n="menu.cta.contact">contact page</a><span data-i18n="menu.cta.questions2">.</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- ============== FOOTER ============== -->
+  <footer>
+    <div class="container">
+      <img src="images/KittyPizzeriaLogo.png" alt="Kitty's Pizzeria" class="footer-logo" />
+      <p data-i18n="footer.crew">Find the kitty crew on the web!</p>
+      <div class="socials">
+        <a href="https://www.instagram.com/realmichijpeg/" target="_blank" rel="noopener">📷 INSTAGRAM</a>
+        <a href="https://ko-fi.com/elmichi_jpeg" target="_blank" rel="noopener">☕ KO-FI</a>
+      </div>
+      <p class="copyright">
+        <span data-i18n="footer.copyright">© 2026 Kitty's Pizzeria. All rights reserved.</span><br />
+        <span data-i18n="footer.made">Made with ♥ in the Kitty's universe.</span>
+      </p>
+    </div>
+  </footer>
+
+  <script src="i18n.js"></script>
+  <script>
+    // Filter pills logic
+    const pills = document.querySelectorAll('.filter-pill');
+    const cards = document.querySelectorAll('.pizza-card[data-category]');
+
+    pills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        pills.forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        const filter = pill.dataset.filter;
+        cards.forEach(card => {
+          const cats = card.dataset.category.split(' ');
+          card.style.display = (filter === 'all' || cats.includes(filter)) ? '' : 'none';
+        });
+      });
+    });
+  </script>
+</body>
+</html>

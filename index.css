@@ -1,0 +1,1044 @@
+/* ====================================================
+   KITTY'S PIZZERIA — STYLES
+   Reset, design tokens, layout components.
+   ==================================================== */
+
+/* ---------- RESET ---------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+ul {
+  list-style: none;
+}
+
+/* ---------- DESIGN TOKENS ---------- */
+:root {
+  /* 🎨 Brand colors (mantengo tu paleta) */
+  --tomato-red: #c53030;
+  --tomato-red-dark: #9b1c1c;
+  --mozzarella: #F8F9FA;
+  --basil-green: #2B9348;
+  --cheese-yellow: #f6de85;
+  --cheese-yellow-bright: #ffd84f;
+  --oven-charcoal: #2a2e33;
+  --oven-charcoal-soft: #495159;
+  --playful-pink: #FFB3C6;
+  --brick-brown: #5c3a2e;
+  --cream: #fff8e7;
+
+  /* Text */
+  --text-primary: #2a2e33;
+  --text-secondary: #5c5c5c;
+  --text-on-dark: #fff8e7;
+
+  /* Typography */
+  --font-display: 'Bagel Fat One', 'Lilita One', cursive;
+  --font-handwritten: 'Indie Flower', cursive;
+  --font-body: 'Quicksand', system-ui, sans-serif;
+
+  /* Spacing scale */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.5rem;
+  --sp-6: 2rem;
+  --sp-8: 3rem;
+  --sp-10: 4rem;
+  --sp-12: 6rem;
+  --sp-16: 8rem;
+
+  /* Radius */
+  --r-sm: 8px;
+  --r-md: 16px;
+  --r-lg: 24px;
+  --r-xl: 32px;
+  --r-full: 999px;
+
+  /* Shadows */
+  --sh-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --sh-md: 0 8px 24px rgba(0, 0, 0, 0.12);
+  --sh-lg: 0 16px 48px rgba(0, 0, 0, 0.18);
+  --sh-tomato: 0 8px 24px rgba(197, 48, 48, 0.35);
+  --sh-glow: 0 0 0 6px rgba(246, 222, 133, 0.4);
+
+  /* Transitions */
+  --t-fast: 150ms ease;
+  --t-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  --t-slow: 400ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ---------- BASE ---------- */
+body {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text-primary);
+  background: var(--cream);
+  overflow-x: hidden;
+}
+
+/* Container utility */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--sp-5);
+}
+
+/* ---------- NAVBAR ---------- */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 248, 231, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 3px solid var(--tomato-red);
+  padding: var(--sp-3) 0;
+}
+
+.navbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+}
+
+.navbar-logo {
+  height: 56px;
+  width: auto;
+  transition: transform var(--t-base);
+}
+
+.navbar-logo:hover {
+  transform: rotate(-5deg) scale(1.05);
+}
+
+.nav-links {
+  display: flex;
+  gap: var(--sp-2);
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.nav-links a {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--oven-charcoal);
+  padding: var(--sp-2) var(--sp-4);
+  border-radius: var(--r-full);
+  letter-spacing: 0.5px;
+  transition: all var(--t-base);
+  position: relative;
+}
+
+.nav-links a:hover {
+  background: var(--cheese-yellow);
+  color: var(--tomato-red-dark);
+  transform: translateY(-2px);
+}
+
+.nav-links a.active {
+  background: var(--tomato-red);
+  color: var(--cream);
+}
+
+/* Mobile menu button */
+.menu-toggle {
+  display: none;
+  font-size: 1.75rem;
+  padding: var(--sp-2);
+  color: var(--tomato-red);
+}
+
+/* ---------- LANGUAGE SWITCHER ---------- */
+.lang-switcher {
+  position: relative;
+  margin-left: var(--sp-2);
+}
+
+.lang-button {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  background: var(--cheese-yellow);
+  color: var(--oven-charcoal);
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--r-full);
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all var(--t-base);
+  border: 2px solid var(--oven-charcoal);
+  min-width: 70px;
+  justify-content: center;
+}
+
+.lang-button:hover {
+  background: var(--cheese-yellow-bright);
+  transform: translateY(-2px);
+}
+
+.lang-button::after {
+  content: "▾";
+  font-size: 0.8em;
+  margin-left: 2px;
+}
+
+.lang-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  background: var(--cream);
+  border-radius: var(--r-md);
+  border: 3px solid var(--oven-charcoal);
+  box-shadow: var(--sh-md);
+  padding: var(--sp-2);
+  min-width: 160px;
+  display: none;
+  z-index: 200;
+}
+
+.lang-menu.open {
+  display: block;
+  animation: dropdownIn 200ms ease-out;
+}
+
+@keyframes dropdownIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.lang-menu a {
+  display: block;
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--r-sm);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--oven-charcoal);
+  cursor: pointer;
+  transition: all var(--t-fast);
+}
+
+.lang-menu a:hover {
+  background: var(--cheese-yellow);
+  color: var(--tomato-red-dark);
+  transform: translateX(4px);
+}
+
+.lang-menu a .lang-code {
+  display: inline-block;
+  font-family: var(--font-display);
+  background: var(--tomato-red);
+  color: var(--cream);
+  font-size: 0.7rem;
+  padding: 2px 8px;
+  border-radius: var(--r-full);
+  margin-right: var(--sp-2);
+  min-width: 38px;
+  text-align: center;
+}
+
+/* ---------- HERO ---------- */
+.hero {
+  position: relative;
+  min-height: 86vh;
+  display: flex;
+  align-items: center;
+  padding: var(--sp-10) 0;
+  background: linear-gradient(135deg, #fff8e7 0%, #ffe9b8 50%, #ffd0a0 100%);
+  overflow: hidden;
+}
+
+/* Decorative shapes scattered in hero */
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.5;
+  z-index: 0;
+}
+
+.hero::before {
+  width: 400px;
+  height: 400px;
+  background: var(--tomato-red);
+  top: -100px;
+  right: -50px;
+  opacity: 0.18;
+}
+
+.hero::after {
+  width: 350px;
+  height: 350px;
+  background: var(--basil-green);
+  bottom: -80px;
+  left: -50px;
+  opacity: 0.18;
+}
+
+/* Floating pizza emojis as decoration */
+.hero-deco {
+  position: absolute;
+  font-size: 3rem;
+  opacity: 0.5;
+  pointer-events: none;
+  z-index: 1;
+  animation: float 6s ease-in-out infinite;
+}
+
+.hero-deco.d1 { top: 10%; left: 5%;  animation-delay: 0s; }
+.hero-deco.d2 { top: 70%; right: 8%; animation-delay: 1.5s; }
+.hero-deco.d3 { top: 20%; right: 15%; animation-delay: 3s; font-size: 2rem; }
+.hero-deco.d4 { bottom: 15%; left: 12%; animation-delay: 4.5s; font-size: 2.5rem; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-20px) rotate(8deg); }
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-10);
+  align-items: center;
+}
+
+.hero-content {
+  position: relative;
+}
+
+.hero-tag {
+  display: inline-block;
+  font-family: var(--font-handwritten);
+  font-size: 1.5rem;
+  color: var(--tomato-red);
+  background: var(--cheese-yellow);
+  padding: var(--sp-2) var(--sp-5);
+  border-radius: var(--r-full);
+  transform: rotate(-2deg);
+  margin-bottom: var(--sp-5);
+  box-shadow: var(--sh-sm);
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 7vw, 5.5rem);
+  line-height: 0.95;
+  color: var(--oven-charcoal);
+  margin-bottom: var(--sp-5);
+  letter-spacing: -0.02em;
+}
+
+.hero-title .accent {
+  color: var(--tomato-red);
+  position: relative;
+  display: inline-block;
+}
+
+.hero-title .accent::after {
+  content: "";
+  position: absolute;
+  bottom: 0.1em;
+  left: -0.05em;
+  right: -0.05em;
+  height: 0.15em;
+  background: var(--cheese-yellow-bright);
+  z-index: -1;
+  transform: skew(-12deg);
+}
+
+.hero-subtitle {
+  font-size: 1.2rem;
+  color: var(--oven-charcoal-soft);
+  margin-bottom: var(--sp-8);
+  max-width: 480px;
+  font-weight: 500;
+}
+
+.hero-actions {
+  display: flex;
+  gap: var(--sp-3);
+  flex-wrap: wrap;
+}
+
+/* ---------- BUTTONS ---------- */
+.btn {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  padding: var(--sp-4) var(--sp-6);
+  border-radius: var(--r-full);
+  letter-spacing: 0.5px;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  transition: all var(--t-base);
+  border: 3px solid transparent;
+  cursor: pointer;
+  text-align: center;
+  justify-content: center;
+}
+
+.btn-primary {
+  background: var(--tomato-red);
+  color: var(--cream);
+  box-shadow: var(--sh-tomato);
+}
+
+.btn-primary:hover {
+  background: var(--tomato-red-dark);
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 12px 32px rgba(197, 48, 48, 0.45);
+}
+
+.btn-secondary {
+  background: var(--cream);
+  color: var(--oven-charcoal);
+  border: 3px solid var(--oven-charcoal);
+}
+
+.btn-secondary:hover {
+  background: var(--oven-charcoal);
+  color: var(--cream);
+  transform: translateY(-3px);
+}
+
+/* ---------- HERO VISUAL ---------- */
+.hero-visual {
+  position: relative;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-pizza {
+  width: 100%;
+  max-width: 480px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--cream);
+  box-shadow:
+    0 0 0 12px var(--cream),
+    0 0 0 16px var(--tomato-red),
+    var(--sh-lg);
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+  /* La rotación y el scale los controla script.js (smooth + cumulative) */
+  transition: box-shadow var(--t-base);
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.hero-pizza:hover {
+  box-shadow:
+    0 0 0 12px var(--cream),
+    0 0 0 16px var(--tomato-red-dark),
+    var(--sh-lg),
+    0 0 50px rgba(197, 48, 48, 0.4);
+}
+
+.hero-pizza img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none; /* clicks pasan al .hero-pizza */
+}
+
+/* Sticker that rotates over the pizza */
+.hero-sticker {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  width: 130px;
+  height: 130px;
+  background: var(--cheese-yellow-bright);
+  color: var(--tomato-red-dark);
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  text-align: center;
+  line-height: 1.1;
+  transform: rotate(15deg);
+  box-shadow: var(--sh-md);
+  border: 4px solid var(--cream);
+  z-index: 5;
+  animation: wobble 3s ease-in-out infinite;
+}
+
+.hero-sticker .big {
+  font-size: 2rem;
+  color: var(--tomato-red);
+}
+
+/* En español el orden del sticker es "100% / FRESCA / MIAU" en vez de "FRESCA / 100% / MIAU" */
+html[lang="es"] .hero-sticker .sticker-percent { order: 1; }
+html[lang="es"] .hero-sticker .sticker-adj { order: 2; }
+html[lang="es"] .hero-sticker .sticker-meow { order: 3; }
+
+@keyframes wobble {
+  0%, 100% { transform: rotate(15deg) scale(1); }
+  50%      { transform: rotate(10deg) scale(1.05); }
+}
+
+/* ---------- STATS BAR ---------- */
+.stats {
+  background: var(--oven-charcoal);
+  padding: var(--sp-10) 0;
+  color: var(--cream);
+  position: relative;
+  overflow: hidden;
+}
+
+.stats::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(45deg,
+      transparent 0,
+      transparent 20px,
+      rgba(255, 248, 231, 0.02) 20px,
+      rgba(255, 248, 231, 0.02) 21px
+    );
+  pointer-events: none;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--sp-6);
+  text-align: center;
+  position: relative;
+}
+
+.stat-item {
+  padding: var(--sp-4);
+  border-radius: var(--r-md);
+  transition: all var(--t-base);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+}
+
+.stat-item:focus,
+.stat-item:active,
+.stat-number:focus,
+.stat-number:active {
+  outline: none;
+}
+
+.stat-item:hover {
+  background: rgba(246, 222, 133, 0.08);
+  transform: translateY(-6px) scale(1.05);
+}
+
+.stat-item:hover .stat-number {
+  text-shadow: 0 0 30px rgba(255, 216, 79, 0.55);
+  /* mantenemos el amarillo, no rojo — el rojo persistente se sentía mal */
+}
+
+.stat-number {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  color: var(--cheese-yellow-bright);
+  line-height: 1;
+  margin-bottom: var(--sp-2);
+  transition: all var(--t-base);
+}
+
+.stat-label {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+  color: var(--cream);
+  opacity: 0.85;
+}
+
+/* ---------- SECTION TITLES ---------- */
+.section {
+  padding: var(--sp-12) 0;
+}
+
+.section-eyebrow {
+  display: inline-block;
+  font-family: var(--font-handwritten);
+  font-size: 1.5rem;
+  color: var(--tomato-red);
+  margin-bottom: var(--sp-3);
+  transform: rotate(-2deg);
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  color: var(--oven-charcoal);
+  line-height: 1.05;
+  margin-bottom: var(--sp-4);
+  letter-spacing: -0.02em;
+}
+
+.section-subtitle {
+  font-size: 1.15rem;
+  color: var(--text-secondary);
+  max-width: 640px;
+  margin-bottom: var(--sp-8);
+}
+
+.section-head-center {
+  text-align: center;
+}
+
+.section-head-center .section-subtitle {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ---------- FEATURED PIZZAS ---------- */
+.pizzas-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--sp-6);
+  margin-top: var(--sp-8);
+}
+
+.pizza-card {
+  background: var(--cream);
+  border-radius: var(--r-lg);
+  padding: var(--sp-6);
+  border: 3px solid var(--oven-charcoal);
+  position: relative;
+  transition: all var(--t-base);
+  display: flex;
+  flex-direction: column;
+  min-height: 320px;
+}
+
+.pizza-card:hover {
+  transform: translateY(-8px) rotate(-1deg);
+  box-shadow: var(--sh-lg);
+  border-color: var(--tomato-red);
+}
+
+.pizza-badge {
+  position: absolute;
+  top: -14px;
+  right: var(--sp-5);
+  background: var(--tomato-red);
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  padding: var(--sp-2) var(--sp-4);
+  border-radius: var(--r-full);
+  letter-spacing: 0.1em;
+  box-shadow: var(--sh-sm);
+  transform: rotate(3deg);
+}
+
+.pizza-badge.green {
+  background: var(--basil-green);
+}
+
+.pizza-badge.pink {
+  background: var(--playful-pink);
+  color: var(--tomato-red-dark);
+}
+
+.pizza-badge.yellow {
+  background: var(--cheese-yellow-bright);
+  color: var(--tomato-red-dark);
+}
+
+.pizza-title {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  color: var(--tomato-red);
+  margin-bottom: var(--sp-3);
+  line-height: 1.1;
+}
+
+.pizza-desc {
+  color: var(--text-secondary);
+  flex-grow: 1;
+  font-size: 0.95rem;
+  margin-bottom: var(--sp-4);
+}
+
+.pizza-price {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  color: var(--oven-charcoal);
+}
+
+.pizza-price .currency {
+  color: var(--tomato-red);
+  font-size: 1.3rem;
+  vertical-align: top;
+  margin-right: 2px;
+}
+
+/* ---------- WHY US (features) ---------- */
+.why-us {
+  background: var(--tomato-red);
+  color: var(--cream);
+  position: relative;
+  overflow: hidden;
+}
+
+.why-us .section-eyebrow { color: var(--cheese-yellow-bright); }
+.why-us .section-title { color: var(--cream); }
+.why-us .section-subtitle { color: rgba(255, 248, 231, 0.85); }
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--sp-5);
+  margin-top: var(--sp-8);
+}
+
+.feature {
+  background: rgba(255, 248, 231, 0.08);
+  border: 2px solid rgba(255, 248, 231, 0.18);
+  border-radius: var(--r-lg);
+  padding: var(--sp-6);
+  transition: all var(--t-base);
+  backdrop-filter: blur(6px);
+}
+
+.feature:hover {
+  background: rgba(255, 248, 231, 0.15);
+  transform: translateY(-4px);
+  border-color: var(--cheese-yellow-bright);
+}
+
+.feature-icon {
+  font-size: 2.2rem;
+  margin-bottom: var(--sp-3);
+}
+
+.feature-title {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  margin-bottom: var(--sp-2);
+}
+
+.feature-desc {
+  font-size: 0.95rem;
+  opacity: 0.92;
+}
+
+/* ---------- TESTIMONIALS ---------- */
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--sp-6);
+  margin-top: var(--sp-8);
+}
+
+.testimonial {
+  background: var(--cream);
+  padding: var(--sp-6);
+  border-radius: var(--r-lg);
+  border: 3px solid var(--oven-charcoal);
+  position: relative;
+  transition: transform var(--t-base);
+}
+
+.testimonial:hover {
+  transform: translateY(-4px) rotate(0.5deg);
+}
+
+.testimonial:nth-child(odd) {
+  transform: rotate(-1.2deg);
+}
+
+.testimonial:nth-child(even) {
+  transform: rotate(1.2deg);
+}
+
+.testimonial:nth-child(odd):hover {
+  transform: rotate(0) translateY(-4px);
+}
+
+.testimonial:nth-child(even):hover {
+  transform: rotate(0) translateY(-4px);
+}
+
+.testimonial-stars {
+  color: var(--cheese-yellow-bright);
+  font-size: 1.2rem;
+  margin-bottom: var(--sp-3);
+  letter-spacing: 2px;
+}
+
+.testimonial-text {
+  font-family: var(--font-handwritten);
+  font-size: 1.2rem;
+  color: var(--oven-charcoal);
+  line-height: 1.4;
+  margin-bottom: var(--sp-4);
+}
+
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  border-top: 2px dashed var(--cheese-yellow);
+  padding-top: var(--sp-3);
+}
+
+.testimonial-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--cheese-yellow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  border: 2px solid var(--oven-charcoal);
+  flex-shrink: 0;
+}
+
+.testimonial-meta {
+  flex-grow: 1;
+}
+
+.testimonial-name {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--tomato-red);
+}
+
+.testimonial-role {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+/* ---------- MAP / CTA ---------- */
+.map-section {
+  background: linear-gradient(180deg, var(--cream) 0%, #ffe9b8 100%);
+  padding: var(--sp-12) 0;
+  text-align: center;
+}
+
+.map-frame {
+  margin-top: var(--sp-8);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  border: 4px solid var(--oven-charcoal);
+  box-shadow: var(--sh-lg);
+  max-width: 720px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.map-frame iframe {
+  display: block;
+  width: 100%;
+  height: 420px;
+  border: 0;
+}
+
+.map-disclaimer {
+  margin-top: var(--sp-5);
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  font-style: italic;
+  max-width: 580px;
+  margin-left: auto;
+  margin-right: auto;
+  opacity: 0.75;
+}
+
+/* ---------- FOOTER ---------- */
+footer {
+  background: var(--oven-charcoal);
+  color: var(--cream);
+  padding: var(--sp-10) 0 var(--sp-5);
+  text-align: center;
+}
+
+footer .footer-logo {
+  height: 64px;
+  margin: 0 auto var(--sp-5);
+  filter: brightness(0) invert(1);
+}
+
+footer p {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  margin-bottom: var(--sp-3);
+  opacity: 0.9;
+}
+
+footer .socials {
+  display: flex;
+  justify-content: center;
+  gap: var(--sp-4);
+  margin: var(--sp-5) 0;
+  flex-wrap: wrap;
+}
+
+footer .socials a {
+  background: rgba(255, 248, 231, 0.1);
+  color: var(--cheese-yellow-bright);
+  padding: var(--sp-2) var(--sp-5);
+  border-radius: var(--r-full);
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  transition: all var(--t-base);
+}
+
+footer .socials a:hover {
+  background: var(--tomato-red);
+  color: var(--cream);
+  transform: translateY(-2px);
+}
+
+footer .copyright {
+  border-top: 1px solid rgba(255, 248, 231, 0.15);
+  padding-top: var(--sp-5);
+  margin-top: var(--sp-5);
+  font-size: 0.85rem;
+  opacity: 0.65;
+}
+
+/* ====================================================
+   RESPONSIVE — Mobile first improvements
+   ==================================================== */
+
+@media (max-width: 900px) {
+  .hero-inner {
+    grid-template-columns: 1fr;
+    gap: var(--sp-8);
+    text-align: center;
+  }
+
+  .hero-subtitle {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-actions {
+    justify-content: center;
+  }
+
+  .hero-tag {
+    transform: none;
+  }
+
+  .hero-visual {
+    order: -1;
+    max-width: 340px;
+    margin: 0 auto;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--cream);
+    flex-direction: column;
+    padding: var(--sp-4);
+    gap: var(--sp-1);
+    border-bottom: 3px solid var(--tomato-red);
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .nav-links a {
+    width: 100%;
+    text-align: center;
+    padding: var(--sp-3);
+  }
+
+  .lang-switcher {
+    margin-left: 0;
+    margin-top: var(--sp-3);
+    align-self: center;
+  }
+
+  .nav-links.open .lang-switcher {
+    margin-top: var(--sp-3);
+  }
+
+  .navbar-inner {
+    position: relative;
+  }
+}
+
+@media (max-width: 540px) {
+  .hero { min-height: auto; padding: var(--sp-8) 0; }
+  .section { padding: var(--sp-10) 0; }
+  .hero-sticker { width: 100px; height: 100px; font-size: 0.8rem; }
+  .hero-sticker .big { font-size: 1.6rem; }
+}
+
+/* ====================================================
+   PAGE DECORATIONS — floating emojis on any section
+   Usage: agregar <span class="page-deco pd1">🍕</span> etc dentro
+   de un elemento con position: relative (ej una section)
+   ==================================================== */
+.page-deco {
+  position: absolute;
+  font-size: 3rem;
+  opacity: 0.18;
+  pointer-events: none;
+  z-index: 0;
+  animation: float 6s ease-in-out infinite;
+  user-select: none;
+}
+
+/* Posiciones predefinidas */
+.page-deco.pd1 { top: 8%;  left: 4%;   animation-delay: 0s;   font-size: 3rem; }
+.page-deco.pd2 { top: 65%; right: 6%;  animation-delay: 1.2s; font-size: 2.5rem; }
+.page-deco.pd3 { top: 22%; right: 12%; animation-delay: 2.8s; font-size: 2rem; }
+.page-deco.pd4 { bottom: 12%; left: 9%; animation-delay: 4.2s; font-size: 2.3rem; }
+.page-deco.pd5 { top: 45%; left: 8%;  animation-delay: 5.5s; font-size: 1.8rem; }
+.page-deco.pd6 { bottom: 30%; right: 4%; animation-delay: 0.6s; font-size: 2.2rem; }

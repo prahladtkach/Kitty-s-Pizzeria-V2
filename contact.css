@@ -1,0 +1,283 @@
+/* ====================================================
+   KITTY'S PIZZERIA — CONTACT PAGE
+   Adaptado del estilo BFS pero con paleta cálida (no azul oscuro)
+   ==================================================== */
+
+.contact-page {
+  background: linear-gradient(135deg, var(--cream) 0%, #ffe9b8 100%);
+  min-height: calc(100vh - 200px);
+  padding: var(--sp-12) 0 var(--sp-12);
+  position: relative;
+  overflow: hidden;
+}
+
+.contact-page .container {
+  position: relative;
+  z-index: 1;
+}
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: var(--sp-10);
+  align-items: start;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* === LEFT COLUMN: info === */
+.contact-info-col .eyebrow {
+  display: inline-block;
+  font-family: var(--font-handwritten);
+  font-size: 1.5rem;
+  color: var(--tomato-red);
+  margin-bottom: var(--sp-4);
+  transform: rotate(-2deg);
+}
+
+.contact-info-col h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  line-height: 1.05;
+  color: var(--oven-charcoal);
+  margin-bottom: var(--sp-5);
+  letter-spacing: -0.02em;
+}
+
+.contact-info-col h1 .accent {
+  color: var(--tomato-red);
+  position: relative;
+  display: inline-block;
+}
+
+.contact-info-col h1 .accent::after {
+  content: "";
+  position: absolute;
+  bottom: 0.1em;
+  left: -0.05em;
+  right: -0.05em;
+  height: 0.15em;
+  background: var(--cheese-yellow-bright);
+  z-index: -1;
+  transform: skew(-12deg);
+}
+
+.contact-intro {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  margin-bottom: var(--sp-8);
+  max-width: 480px;
+}
+
+/* Info cards (icon + label/value) */
+.info-cards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+.info-card {
+  background: #fff;
+  border: 3px solid var(--oven-charcoal);
+  border-radius: var(--r-md);
+  padding: var(--sp-4) var(--sp-5);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  transition: all var(--t-base);
+}
+
+.info-card:hover {
+  border-color: var(--tomato-red);
+  transform: translateX(4px);
+}
+
+.info-card .info-icon {
+  font-size: 1.8rem;
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--cheese-yellow);
+  border-radius: var(--r-md);
+  flex-shrink: 0;
+  border: 2px solid var(--oven-charcoal);
+}
+
+.info-card .info-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.info-card .info-label {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  color: var(--tomato-red);
+}
+
+.info-card .info-value {
+  font-size: 0.95rem;
+  color: var(--oven-charcoal);
+  line-height: 1.4;
+}
+
+/* === RIGHT COLUMN: form === */
+.contact-form-card {
+  background: #fff;
+  border: 3px solid var(--oven-charcoal);
+  border-radius: var(--r-lg);
+  padding: var(--sp-8);
+  box-shadow: var(--sh-md);
+  position: relative;
+}
+
+/* Slight rotation for playful feel */
+.contact-form-card::before {
+  content: "🍕";
+  position: absolute;
+  top: -22px;
+  right: var(--sp-5);
+  font-size: 2rem;
+  background: var(--cream);
+  border-radius: 50%;
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid var(--tomato-red);
+  transform: rotate(15deg);
+}
+
+.form-title {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  color: var(--oven-charcoal);
+  margin-bottom: var(--sp-6);
+  letter-spacing: -0.01em;
+}
+
+.form-title .accent {
+  color: var(--tomato-red);
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-5);
+}
+
+.input-group label {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  color: var(--tomato-red);
+}
+
+.input-group input,
+.input-group textarea,
+.input-group select {
+  background: var(--cream);
+  border: 3px solid var(--oven-charcoal);
+  border-radius: var(--r-md);
+  padding: var(--sp-3) var(--sp-4);
+  color: var(--oven-charcoal);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  outline: none;
+  transition: all var(--t-base);
+  width: 100%;
+}
+
+.input-group input::placeholder,
+.input-group textarea::placeholder {
+  color: rgba(0, 0, 0, 0.35);
+}
+
+.input-group input:focus,
+.input-group textarea:focus,
+.input-group select:focus {
+  border-color: var(--tomato-red);
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(197, 48, 48, 0.12);
+}
+
+.input-group textarea {
+  resize: vertical;
+  min-height: 120px;
+  font-family: var(--font-body);
+}
+
+.checkbox-group {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-6);
+  cursor: pointer;
+}
+
+.checkbox-group input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--tomato-red);
+  flex-shrink: 0;
+  margin-top: 2px;
+  cursor: pointer;
+}
+
+.checkbox-group label {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.submit-btn {
+  width: 100%;
+  padding: var(--sp-4) var(--sp-5);
+  background: var(--tomato-red);
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  letter-spacing: 0.05em;
+  border-radius: var(--r-full);
+  cursor: pointer;
+  transition: all var(--t-base);
+  box-shadow: var(--sh-tomato);
+  border: 3px solid var(--tomato-red);
+}
+
+.submit-btn:hover {
+  background: var(--tomato-red-dark);
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 12px 32px rgba(197, 48, 48, 0.45);
+}
+
+.submit-btn:active {
+  transform: translateY(0);
+}
+
+@media (max-width: 900px) {
+  .contact-layout {
+    grid-template-columns: 1fr;
+    gap: var(--sp-8);
+  }
+  .contact-form-card {
+    padding: var(--sp-6);
+  }
+  .contact-page {
+    padding: var(--sp-8) 0;
+  }
+}
+
+@media (max-width: 540px) {
+  .info-card { padding: var(--sp-3) var(--sp-4); }
+  .info-card .info-icon { width: 44px; height: 44px; font-size: 1.4rem; }
+  .contact-form-card { padding: var(--sp-5); }
+  .form-title { font-size: 1.3rem; }
+}

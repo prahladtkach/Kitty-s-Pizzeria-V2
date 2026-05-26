@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — Kitty's Pizzeria</title>
+  <meta name="description" content="Hungry for pizza? Send us a meow. Custom orders, questions, or just to say hi." />
+  <link rel="icon" type="image/png" href="images/KittyPizzeriaIcon.png" />
+  <link rel="stylesheet" href="index.css" />
+  <link rel="stylesheet" href="contact.css" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Indie+Flower&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ============== NAVBAR ============== -->
+  <nav class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" aria-label="Kitty's Pizzeria home">
+        <img src="images/KittyPizzeriaLogo.png" alt="Kitty's Pizzeria" class="navbar-logo" />
+      </a>
+
+      <button class="menu-toggle" aria-label="Toggle menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+        ☰
+      </button>
+
+      <div class="nav-links">
+        <a href="index.html" data-i18n="nav.home">HOME</a>
+        <a href="menu.html" data-i18n="nav.menu">MENU</a>
+        <a href="about.html" data-i18n="nav.about">ABOUT US</a>
+        <a class="active" href="#" data-i18n="nav.contact">CONTACT</a>
+        <a href="delivery.html" data-i18n="nav.delivery">DELIVERY</a>
+
+        <div class="lang-switcher">
+          <button class="lang-button" data-lang-toggle aria-label="Change language">
+            <span data-lang-current>EN</span>
+          </button>
+          <div class="lang-menu">
+            <a data-lang-set="en"><span class="lang-code">EN</span> English</a>
+            <a data-lang-set="es"><span class="lang-code">ES</span> Español</a>
+            <a data-lang-set="lolcat"><span class="lang-code">LOL</span> LOLcat</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============== CONTACT PAGE ============== -->
+  <section class="contact-page">
+    <span class="page-deco pd1">✉️</span>
+    <span class="page-deco pd2">🐱</span>
+    <span class="page-deco pd3">🧀</span>
+    <span class="page-deco pd4">🐾</span>
+    <span class="page-deco pd5">🍅</span>
+    <span class="page-deco pd6">🍕</span>
+    <div class="container">
+      <div class="contact-layout">
+
+        <!-- LEFT: Info -->
+        <div class="contact-info-col">
+          <span class="eyebrow" data-i18n="contact.eyebrow">~ send us a meow ~</span>
+          <h1 data-i18n-html="contact.title">Hungry for <span class="accent">pizza</span>?</h1>
+          <p class="contact-intro" data-i18n="contact.intro">
+            Got a question? Want a custom pizza we don't have on the menu? Or just want to tell us our basil looks extra green today? Send us a meow! Our team of professional pizzaiolo cats is always ready to help — after a quick nap, of course.
+          </p>
+
+          <div class="info-cards">
+            <div class="info-card">
+              <div class="info-icon">🕐</div>
+              <div class="info-text">
+                <span class="info-label" data-i18n="contact.hours.label">HOURS</span>
+                <span class="info-value" data-i18n="contact.hours.value">Open every day from 11am to 11pm. Naps in between.</span>
+              </div>
+            </div>
+            <div class="info-card">
+              <div class="info-icon">📍</div>
+              <div class="info-text">
+                <span class="info-label" data-i18n="contact.location.label">LOCATION</span>
+                <span class="info-value" data-i18n="contact.location.value">We deliver — anywhere in town!</span>
+              </div>
+            </div>
+            <div class="info-card">
+              <div class="info-icon">🐾</div>
+              <div class="info-text">
+                <span class="info-label" data-i18n="contact.response.label">RESPONSE TIME</span>
+                <span class="info-value" data-i18n="contact.response.value">After we finish chasing the laser pointer. Usually under 24h.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: Form -->
+        <div class="contact-form-card">
+          <h2 class="form-title" data-i18n-html="form.title">Send us a <span class="accent">Meow</span></h2>
+
+          <!-- Formspree placeholder URL — Prahlad debería crear su propio endpoint en formspree.io y reemplazar mnnookel -->
+          <form action="https://formspree.io/f/mgoqnrqa" method="post">
+            <div class="input-group">
+              <label for="name" data-i18n="form.name.label">YOUR NAME</label>
+              <input type="text" id="name" name="name" required data-i18n-attr="placeholder:form.name.placeholder" placeholder="McKitty" />
+            </div>
+
+            <div class="input-group">
+              <label for="email" data-i18n="form.email.label">YOUR EMAIL</label>
+              <input type="email" id="email" name="email" required data-i18n-attr="placeholder:form.email.placeholder" placeholder="meow@gmeow.com" />
+            </div>
+
+            <div class="input-group">
+              <label for="subject" data-i18n="form.subject.label">REASON</label>
+              <select id="subject" name="subject">
+                <option value="custom-pizza" data-i18n="form.subject.custom">Custom pizza request</option>
+                <option value="question" data-i18n="form.subject.question">General question</option>
+                <option value="feedback" data-i18n="form.subject.feedback">Feedback / suggestion</option>
+                <option value="other" data-i18n="form.subject.other">Something else</option>
+              </select>
+            </div>
+
+            <div class="input-group">
+              <label for="message" data-i18n="form.message.label">YOUR MESSAGE</label>
+              <textarea id="message" name="message" rows="5" required data-i18n-attr="placeholder:form.message.placeholder" placeholder="I'd like a pizza with extra cheese and a sprinkle of catnip..."></textarea>
+            </div>
+
+            <div class="checkbox-group">
+              <input type="checkbox" id="checkbox" name="newsletter" />
+              <label for="checkbox" data-i18n="form.newsletter">Send me pizza updates and kitty news!</label>
+            </div>
+
+            <button class="submit-btn" type="submit" data-i18n="form.submit">SEND MEOW 🐾</button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== FOOTER ============== -->
+  <footer>
+    <div class="container">
+      <img src="images/KittyPizzeriaLogo.png" alt="Kitty's Pizzeria" class="footer-logo" />
+      <p data-i18n="footer.crew">Find the kitty crew on the web!</p>
+      <div class="socials">
+        <a href="https://www.instagram.com/realmichijpeg/" target="_blank" rel="noopener">📷 INSTAGRAM</a>
+        <a href="https://ko-fi.com/elmichi_jpeg" target="_blank" rel="noopener">☕ KO-FI</a>
+      </div>
+      <p class="copyright">
+        <span data-i18n="footer.copyright">© 2026 Kitty's Pizzeria. All rights reserved.</span><br />
+        <span data-i18n="footer.made">Made with ♥ in the Kitty's universe.</span>
+      </p>
+    </div>
+  </footer>
+
+  <script src="i18n.js"></script>
+</body>
+</html>

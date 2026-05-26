@@ -1,0 +1,231 @@
+/* ====================================================
+   KITTY'S PIZZERIA — MENU PAGE STYLES
+   ==================================================== */
+
+.menu-hero {
+  background: linear-gradient(135deg, var(--tomato-red) 0%, var(--tomato-red-dark) 100%);
+  color: var(--cream);
+  padding: var(--sp-12) 0 var(--sp-8);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.menu-hero::before {
+  content: "🍕";
+  position: absolute;
+  font-size: 12rem;
+  opacity: 0.07;
+  top: 10%;
+  left: -3%;
+  transform: rotate(-15deg);
+}
+
+.menu-hero::after {
+  content: "🐱";
+  position: absolute;
+  font-size: 10rem;
+  opacity: 0.07;
+  bottom: -10%;
+  right: -3%;
+  transform: rotate(15deg);
+}
+
+.menu-hero .section-eyebrow {
+  color: var(--cheese-yellow-bright);
+  display: inline-block;
+}
+
+.menu-hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  margin-bottom: var(--sp-4);
+  letter-spacing: -0.02em;
+  position: relative;
+  z-index: 1;
+}
+
+.menu-hero p {
+  font-size: 1.2rem;
+  max-width: 540px;
+  margin: 0 auto;
+  opacity: 0.95;
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- CATEGORY FILTER PILLS ---------- */
+.menu-filters {
+  display: flex;
+  gap: var(--sp-2);
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: var(--sp-6) 0 var(--sp-4);
+  background: var(--cream);
+  position: sticky;
+  top: 88px;
+  z-index: 10;
+  border-bottom: 2px dashed var(--cheese-yellow);
+}
+
+.filter-pill {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+  background: var(--cream);
+  color: var(--oven-charcoal);
+  border: 3px solid var(--oven-charcoal);
+  padding: var(--sp-2) var(--sp-5);
+  border-radius: var(--r-full);
+  cursor: pointer;
+  transition: all var(--t-base);
+}
+
+.filter-pill:hover {
+  background: var(--cheese-yellow);
+  transform: translateY(-2px);
+}
+
+.filter-pill.active {
+  background: var(--tomato-red);
+  color: var(--cream);
+  border-color: var(--tomato-red);
+}
+
+/* ---------- MENU LIST ---------- */
+.menu-section {
+  padding: var(--sp-10) 0 var(--sp-12);
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--sp-6);
+  margin-top: var(--sp-6);
+}
+
+/* Re-uso pizza-card del index.css */
+.menu-grid .pizza-card {
+  background: var(--cream);
+  border-radius: var(--r-lg);
+  padding: var(--sp-6);
+  border: 3px solid var(--oven-charcoal);
+  position: relative;
+  transition: all var(--t-base);
+  display: flex;
+  flex-direction: column;
+  min-height: 280px;
+}
+
+.menu-grid .pizza-card:nth-child(odd) {
+  transform: rotate(-0.5deg);
+}
+
+.menu-grid .pizza-card:nth-child(even) {
+  transform: rotate(0.5deg);
+}
+
+.menu-grid .pizza-card:hover {
+  transform: translateY(-8px) rotate(0);
+  box-shadow: var(--sh-lg);
+  border-color: var(--tomato-red);
+}
+
+/* Decorative dotted divider between price and rest */
+.pizza-card .pizza-divider {
+  border: none;
+  border-top: 2px dotted var(--cheese-yellow);
+  margin: var(--sp-3) 0;
+}
+
+.pizza-card .pizza-tags {
+  display: flex;
+  gap: var(--sp-2);
+  flex-wrap: wrap;
+  margin-bottom: var(--sp-3);
+}
+
+.pizza-tag {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: var(--r-full);
+  background: var(--cheese-yellow);
+  color: var(--oven-charcoal);
+  letter-spacing: 0.03em;
+}
+
+.pizza-tag.spicy {
+  background: var(--tomato-red);
+  color: var(--cream);
+}
+
+.pizza-tag.veggie {
+  background: var(--basil-green);
+  color: var(--cream);
+}
+
+.pizza-tag.new {
+  background: var(--playful-pink);
+  color: var(--tomato-red-dark);
+}
+
+/* ---------- CTA SECTION ---------- */
+.menu-cta {
+  background: var(--oven-charcoal);
+  color: var(--cream);
+  padding: var(--sp-10) 0;
+  text-align: center;
+}
+
+.menu-cta h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  margin-bottom: var(--sp-4);
+  color: var(--cheese-yellow-bright);
+}
+
+.menu-cta p {
+  font-size: 1.1rem;
+  margin-bottom: var(--sp-6);
+  opacity: 0.9;
+  max-width: 560px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 540px) {
+  .menu-filters {
+    top: 76px;
+    padding: var(--sp-4) 0 var(--sp-3);
+  }
+  .filter-pill {
+    font-size: 0.8rem;
+    padding: var(--sp-2) var(--sp-4);
+  }
+  .menu-grid .pizza-card:nth-child(odd),
+  .menu-grid .pizza-card:nth-child(even) {
+    transform: none;
+  }
+}
+
+/* ---------- "See more pizzas" section ---------- */
+.see-more-pizzas {
+  text-align: center;
+  padding: var(--sp-8) 0 var(--sp-4);
+  margin-top: var(--sp-6);
+  border-top: 2px dashed var(--cheese-yellow);
+}
+
+.see-more-pizzas p {
+  font-family: var(--font-handwritten);
+  font-size: 1.4rem;
+  color: var(--tomato-red);
+  margin-bottom: var(--sp-4);
+}
+
+.see-more-btn {
+  font-size: 0.95rem;
+}

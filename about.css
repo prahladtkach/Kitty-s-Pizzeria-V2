@@ -1,0 +1,332 @@
+/* ====================================================
+   KITTY'S PIZZERIA — ABOUT PAGE STYLES
+   ==================================================== */
+
+.about-hero {
+  background: linear-gradient(135deg, #fff8e7 0%, #ffe9b8 50%, #ffd0a0 100%);
+  padding: var(--sp-12) 0 var(--sp-8);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.about-hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  color: var(--oven-charcoal);
+  margin-bottom: var(--sp-4);
+  letter-spacing: -0.02em;
+}
+
+.about-hero p {
+  font-size: 1.2rem;
+  max-width: 640px;
+  margin: 0 auto;
+  color: var(--oven-charcoal-soft);
+}
+
+/* ---------- HERO IMAGE OF CHEF MICHI ---------- */
+.about-portrait {
+  margin: var(--sp-8) auto var(--sp-4);
+  max-width: 720px;
+  position: relative;
+}
+
+.about-portrait-frame {
+  position: relative;
+  border-radius: var(--r-xl);
+  overflow: hidden;
+  border: 6px solid var(--cream);
+  box-shadow:
+    0 0 0 8px var(--tomato-red),
+    var(--sh-lg);
+  transform: rotate(-1deg);
+  transition: transform var(--t-slow);
+}
+
+.about-portrait-frame:hover {
+  transform: rotate(0) scale(1.02);
+}
+
+.about-portrait-frame img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.about-portrait-caption {
+  position: absolute;
+  bottom: -20px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-2deg);
+  background: var(--cheese-yellow-bright);
+  color: var(--tomato-red-dark);
+  font-family: var(--font-handwritten);
+  font-size: 1.4rem;
+  padding: var(--sp-2) var(--sp-5);
+  border-radius: var(--r-full);
+  box-shadow: var(--sh-md);
+  border: 3px solid var(--cream);
+  white-space: nowrap;
+}
+
+/* ---------- STORY SECTIONS ---------- */
+.about-story {
+  padding: var(--sp-12) 0;
+  background: var(--cream);
+  position: relative;
+  overflow: hidden;
+}
+
+.story-grid {
+  display: grid;
+  gap: var(--sp-10);
+  max-width: 880px;
+  margin: 0 auto;
+}
+
+.story-item {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: var(--sp-5);
+  align-items: start;
+  position: relative;
+}
+
+.story-number {
+  font-family: var(--font-display);
+  font-size: 4rem;
+  color: var(--tomato-red);
+  line-height: 1;
+  text-align: center;
+  background: var(--cheese-yellow);
+  border-radius: var(--r-full);
+  width: 72px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 3px solid var(--tomato-red);
+  font-size: 2rem;
+}
+
+.story-content {
+  flex-grow: 1;
+}
+
+.story-title {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  color: var(--oven-charcoal);
+  margin-bottom: var(--sp-3);
+  line-height: 1.1;
+}
+
+.story-text {
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+/* Connecting line between story items */
+.story-item:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 36px;
+  top: 80px;
+  bottom: -56px;
+  width: 3px;
+  border-left: 3px dashed var(--cheese-yellow);
+}
+
+/* ---------- VALUES ---------- */
+.about-values {
+  padding: var(--sp-12) 0;
+  background: linear-gradient(180deg, var(--cream) 0%, #ffe9b8 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--sp-5);
+  margin-top: var(--sp-8);
+}
+
+.value-card {
+  background: var(--cream);
+  padding: var(--sp-6);
+  border-radius: var(--r-lg);
+  border: 3px solid var(--oven-charcoal);
+  text-align: center;
+  transition: all var(--t-base);
+}
+
+.value-card:hover {
+  transform: translateY(-6px) rotate(-1deg);
+  border-color: var(--tomato-red);
+  box-shadow: var(--sh-md);
+}
+
+.value-card:nth-child(2):hover { transform: translateY(-6px) rotate(1deg); }
+.value-card:nth-child(3):hover { transform: translateY(-6px) rotate(-1deg); }
+.value-card:nth-child(4):hover { transform: translateY(-6px) rotate(1deg); }
+
+.value-icon {
+  font-size: 3rem;
+  margin-bottom: var(--sp-3);
+}
+
+.value-title {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  color: var(--tomato-red);
+  margin-bottom: var(--sp-2);
+  line-height: 1.2;
+}
+
+.value-desc {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 540px) {
+  .story-item {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .story-number {
+    margin: 0 auto;
+  }
+  .story-item:not(:last-child)::after {
+    display: none;
+  }
+  .about-portrait-frame {
+    transform: rotate(0);
+  }
+}
+
+/* ====================================================
+   MEET THE TEAM
+   ==================================================== */
+
+.about-team {
+  padding: var(--sp-12) 0;
+  background: var(--cream);
+  border-top: 4px dashed var(--cheese-yellow);
+  position: relative;
+  overflow: hidden;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--sp-6);
+  margin-top: var(--sp-8);
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* En pantallas amplias, forzar 3 columnas para conseguir 3+2 balanceado */
+@media (min-width: 1000px) {
+  .team-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.team-card {
+  background: #fff;
+  border-radius: var(--r-lg);
+  border: 3px solid var(--oven-charcoal);
+  overflow: hidden;
+  transition: all var(--t-base);
+  display: flex;
+  flex-direction: column;
+}
+
+.team-card:hover {
+  transform: translateY(-6px) rotate(-0.5deg);
+  border-color: var(--tomato-red);
+  box-shadow: var(--sh-md);
+}
+
+.team-card:nth-child(even):hover {
+  transform: translateY(-6px) rotate(0.5deg);
+}
+
+/* Avatar / portrait area */
+.team-avatar {
+  width: 100%;
+  aspect-ratio: 1;
+  background: linear-gradient(135deg, var(--cheese-yellow) 0%, var(--cheese-yellow-bright) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.team-avatar.team-placeholder::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(45deg,
+      transparent 0,
+      transparent 14px,
+      rgba(0, 0, 0, 0.04) 14px,
+      rgba(0, 0, 0, 0.04) 15px
+    );
+  pointer-events: none;
+}
+
+.team-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.team-info {
+  padding: var(--sp-5);
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.team-role {
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  color: var(--tomato-red);
+  margin-bottom: var(--sp-2);
+}
+
+.team-name {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: var(--oven-charcoal);
+  margin-bottom: var(--sp-3);
+  line-height: 1.1;
+}
+
+.team-bio {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+  flex-grow: 1;
+}
+
+.team-note {
+  text-align: center;
+  margin-top: var(--sp-8);
+  font-style: italic;
+  color: var(--text-secondary);
+  opacity: 0.8;
+  font-size: 0.95rem;
+}

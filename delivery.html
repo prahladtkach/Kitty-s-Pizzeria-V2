@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Delivery — Kitty's Pizzeria</title>
+  <meta name="description" content="Order pizza for home delivery. Classics + Kitty Originals. Delivered hot by very serious cats." />
+  <link rel="icon" type="image/png" href="images/KittyPizzeriaIcon.png" />
+  <link rel="stylesheet" href="index.css" />
+  <link rel="stylesheet" href="delivery.css" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Indie+Flower&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ============== NAVBAR ============== -->
+  <nav class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" aria-label="Kitty's Pizzeria home">
+        <img src="images/KittyPizzeriaLogo.png" alt="Kitty's Pizzeria" class="navbar-logo" />
+      </a>
+
+      <button class="menu-toggle" aria-label="Toggle menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+        ☰
+      </button>
+
+      <div class="nav-links">
+        <a href="index.html" data-i18n="nav.home">HOME</a>
+        <a href="menu.html" data-i18n="nav.menu">MENU</a>
+        <a href="about.html" data-i18n="nav.about">ABOUT US</a>
+        <a href="contact.html" data-i18n="nav.contact">CONTACT</a>
+        <a class="active" href="#" data-i18n="nav.delivery">DELIVERY</a>
+
+        <div class="lang-switcher">
+          <button class="lang-button" data-lang-toggle aria-label="Change language">
+            <span data-lang-current>EN</span>
+          </button>
+          <div class="lang-menu">
+            <a data-lang-set="en"><span class="lang-code">EN</span> English</a>
+            <a data-lang-set="es"><span class="lang-code">ES</span> Español</a>
+            <a data-lang-set="lolcat"><span class="lang-code">LOL</span> LOLcat</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============== HERO ============== -->
+  <section class="delivery-hero">
+    <div class="container">
+      <span class="eyebrow section-eyebrow" data-i18n="delivery.eyebrow">~ pizza delivery ~</span>
+      <h1 data-i18n-html="delivery.title">The <span class="accent">Purr</span>-shop</h1>
+      <p data-i18n="delivery.tagline">Hot pizza, delivered by very serious cats. Rocket is already on his moto.</p>
+    </div>
+  </section>
+
+  <!-- ============== SHOP ============== -->
+  <div class="container">
+
+    <!-- Top controls -->
+    <div class="shop-controls">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" data-i18n-attr="placeholder:delivery.search" placeholder="Search pizzas..." />
+      </div>
+      <div class="currency-toggle" id="currencyToggle" role="group" aria-label="Currency">
+        <button class="cur-btn active" data-cur="ARS">ARS</button>
+        <button class="cur-btn" data-cur="USD">USD</button>
+      </div>
+      <button class="cart-toggle" id="cartToggle" aria-label="Open cart">
+        <span class="cart-icon">🛒</span>
+        <span data-i18n="delivery.cart">Cart</span>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+
+    <!-- Category filters -->
+    <div class="category-filters" id="categoryFilters">
+      <button class="cat-pill active" data-cat="all" data-i18n="cat.all">All</button>
+      <button class="cat-pill" data-cat="kitty" data-i18n="cat.kitty">🐾 Kitty Originals</button>
+      <button class="cat-pill" data-cat="classic" data-i18n="cat.classic">Classics</button>
+      <button class="cat-pill" data-cat="spicy" data-i18n="cat.spicy">Spicy</button>
+      <button class="cat-pill" data-cat="veggie" data-i18n="cat.veggie">Veggie</button>
+      <button class="cat-pill" data-cat="sweet" data-i18n="cat.sweet">Sweet</button>
+    </div>
+
+    <!-- Products grid -->
+    <div class="products-grid" id="productsGrid">
+      <div class="no-results" id="noResults" style="display:none;">
+        <span class="big-emoji">🙀</span>
+        <h3 data-i18n="delivery.noResults.title">No pizzas found</h3>
+        <p data-i18n="delivery.noResults.text">Try a different search or category</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ============== CART DRAWER ============== -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+    <div class="cart-header">
+      <h2><span data-i18n="cart.your">Your</span> <span data-i18n="cart.basket">Basket</span></h2>
+      <button class="cart-close" id="cartClose" aria-label="Close cart">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+      <div class="cart-row"><span data-i18n="cart.subtotal">Subtotal</span><span id="cartSubtotal">$0</span></div>
+      <div class="cart-row"><span data-i18n="cart.shipping">Delivery (by Rocket)</span><span id="cartShipping">$0</span></div>
+      <div class="cart-row total"><span data-i18n="cart.total">Total</span><span id="cartTotal">$0</span></div>
+      <button class="checkout-btn" id="checkoutBtn" disabled data-i18n="cart.checkout">CHECKOUT 🐾</button>
+      <p class="cart-note" id="cartNote" data-i18n="cart.note.ars">Free delivery for orders over $30.000</p>
+    </div>
+  </aside>
+
+  <!-- Toast -->
+  <div class="toast" id="toast">
+    <span class="toast-icon">🐾</span>
+    <span class="toast-text" data-i18n="toast.added">Added to your basket!</span>
+  </div>
+
+  <!-- ============== FOOTER ============== -->
+  <footer>
+    <div class="container">
+      <img src="images/KittyPizzeriaLogo.png" alt="Kitty's Pizzeria" class="footer-logo" />
+      <p data-i18n="footer.crew">Find the kitty crew on the web!</p>
+      <div class="socials">
+        <a href="https://www.instagram.com/realmichijpeg/" target="_blank" rel="noopener">📷 INSTAGRAM</a>
+        <a href="https://ko-fi.com/elmichi_jpeg" target="_blank" rel="noopener">☕ KO-FI</a>
+      </div>
+      <p class="copyright">
+        <span data-i18n="footer.copyright">© 2026 Kitty's Pizzeria. All rights reserved.</span><br />
+        <span data-i18n="footer.made">Made with ♥ in the Kitty's universe.</span>
+      </p>
+    </div>
+  </footer>
+
+  <script src="i18n.js"></script>
+  <script>
+    // ═══════════════════════════════════════════════════════════════
+    //  PIZZA CATALOG
+    //  ─ kitty: true → Kitty Originals (house brand, paw badge)
+    //  ─ cat: classic / spicy / veggie / sweet
+    //  ─ priceARS / priceUSD: independent values
+    // ═══════════════════════════════════════════════════════════════
+    const products = [
+      // ──── KITTY ORIGINALS (house brand creative pizzas) ────
+      { id: 'k1', cat: 'classic', kitty: true, emoji: '🐱', priceARS: 13500, priceUSD: 16, key: 'k1' },
+      { id: 'k2', cat: 'spicy',   kitty: true, emoji: '🔥', priceARS: 14500, priceUSD: 17, key: 'k2' },
+      { id: 'k3', cat: 'classic', kitty: true, emoji: '🍔', priceARS: 15800, priceUSD: 18, key: 'k3' },
+      { id: 'k4', cat: 'classic', kitty: true, emoji: '🐟', priceARS: 12900, priceUSD: 15, key: 'k4' },
+      { id: 'k5', cat: 'sweet',   kitty: true, emoji: '🍫', priceARS: 11500, priceUSD: 13, key: 'k5' },
+      { id: 'k6', cat: 'classic', kitty: true, emoji: '🍤', priceARS: 17500, priceUSD: 20, key: 'k6' },
+
+      // ──── CLASSICS ────
+      { id: 'r1', cat: 'classic', emoji: '🍕', priceARS: 9800,  priceUSD: 11, key: 'r1' },  // Margherita
+      { id: 'r2', cat: 'classic', emoji: '🌶️', priceARS: 11500, priceUSD: 13, key: 'r2' },  // Pepperoni
+      { id: 'r3', cat: 'classic', emoji: '🍍', priceARS: 12500, priceUSD: 14, key: 'r3' },  // Hawaiian
+      { id: 'r4', cat: 'classic', emoji: '🧀', priceARS: 13200, priceUSD: 15, key: 'r4' },  // 4 Cheeses
+      { id: 'r5', cat: 'classic', emoji: '🍗', priceARS: 13800, priceUSD: 16, key: 'r5' },  // BBQ Chicken
+      { id: 'r6', cat: 'classic', emoji: '🍅', priceARS: 11900, priceUSD: 14, key: 'r6' },  // Napolitana
+      // ──── SPICY ────
+      { id: 'r7', cat: 'spicy',   emoji: '🌶️', priceARS: 12800, priceUSD: 15, key: 'r7' },  // Diavola
+      { id: 'r8', cat: 'spicy',   emoji: '🔥', priceARS: 13500, priceUSD: 16, key: 'r8' },  // Spicy Sausage
+      // ──── VEGGIE ────
+      { id: 'r9',  cat: 'veggie', emoji: '🥦', priceARS: 11800, priceUSD: 14, key: 'r9' },  // Veggie Garden
+      { id: 'r10', cat: 'veggie', emoji: '🍄', priceARS: 12200, priceUSD: 14, key: 'r10' }, // Funghi
+      { id: 'r11', cat: 'veggie', emoji: '🌽', priceARS: 11500, priceUSD: 13, key: 'r11' }, // Corn & Onion
+      // ──── SWEET ────
+      { id: 'r12', cat: 'sweet',  emoji: '🍌', priceARS: 10800, priceUSD: 12, key: 'r12' }, // Banana split
+      { id: 'r13', cat: 'sweet',  emoji: '🍓', priceARS: 11200, priceUSD: 13, key: 'r13' }  // Strawberry chocolate
+    ];
+
+    // ═══════════════════════════════════════════════════════════════
+    //  TRANSLATIONS (for this page)
+    // ═══════════════════════════════════════════════════════════════
+    const SHOP_TRANS = {
+      en: {
+        // Kitty Originals
+        "k1.name": "Cat-erina Margherita", "k1.desc": "Our take on a classic — extra basil, hand-stretched. Purrfect.", "k1.badge": "KITTY ORIGINAL",
+        "k2.name": "Diavolo Furioso",      "k2.desc": "Spicy salami, jalapeños, and a hint of catnip. Brings the heat.",     "k2.badge": "KITTY ORIGINAL",
+        "k3.name": "Burger McKitty",       "k3.desc": "Beef, cheddar, pickles & special sauce on a pizza base. Yes, really.","k3.badge": "KITTY ORIGINAL",
+        "k4.name": "Garden Tuna Surprise", "k4.desc": "Veggies + tuna + a touch of cream. Approved by 5 out of 5 kitties.",  "k4.badge": "KITTY ORIGINAL",
+        "k5.name": "Nutella Purr Dessert", "k5.desc": "Sweet pizza with chocolate, banana, and powdered sugar.",             "k5.badge": "KITTY ORIGINAL",
+        "k6.name": "Mariscos Michi",       "k6.desc": "Seafood pizza: shrimp, calamari, garlic, parsley. The kitties' favorite.","k6.badge": "KITTY ORIGINAL",
+        // Classics
+        "r1.name":"Margherita",     "r1.desc":"Tomato, mozzarella, fresh basil. The original. Always works.",
+        "r2.name":"Pepperoni",      "r2.desc":"Classic Italian pepperoni and stretchy mozzarella.",
+        "r3.name":"Hawaiian",       "r3.desc":"Ham, pineapple, mozzarella. Yes, pineapple belongs on pizza.",
+        "r4.name":"Four Cheeses",   "r4.desc":"Mozzarella, parmesan, gorgonzola, and provolone.",
+        "r5.name":"BBQ Chicken",    "r5.desc":"Grilled chicken, BBQ sauce, red onion.",
+        "r6.name":"Napolitana",     "r6.desc":"Tomato, mozzarella, anchovies, oregano.",
+        "r7.name":"Diavola",        "r7.desc":"Spicy salami, chili flakes, mozzarella.",
+        "r8.name":"Spicy Sausage",  "r8.desc":"Italian sausage with chili peppers and onions.",
+        "r9.name":"Veggie Garden",  "r9.desc":"Bell peppers, mushrooms, olives, tomato, mozzarella.",
+        "r10.name":"Funghi",        "r10.desc":"Mixed mushrooms, mozzarella, garlic, thyme.",
+        "r11.name":"Corn & Onion",  "r11.desc":"Sweet corn, caramelized onion, mozzarella.",
+        "r12.name":"Banana Split",  "r12.desc":"Sweet pizza: banana, dulce de leche, white chocolate.",
+        "r13.name":"Strawberry Choc","r13.desc":"Fresh strawberries, dark chocolate, cream cheese base.",
+        // UI
+        "delivery.eyebrow": "~ pizza delivery ~",
+        "delivery.tagline": "Hot pizza, delivered by very serious cats. Rocket is already on his moto.",
+        "delivery.search": "Search pizzas...",
+        "delivery.cart": "Cart",
+        "delivery.noResults.title": "No pizzas found",
+        "delivery.noResults.text": "Try a different search or category",
+        "cat.all":"All","cat.kitty":"🐾 Kitty Originals","cat.classic":"Classics","cat.spicy":"Spicy","cat.veggie":"Veggie","cat.sweet":"Sweet",
+        "cart.your":"Your","cart.basket":"Basket","cart.subtotal":"Subtotal","cart.shipping":"Delivery (by Rocket)","cart.total":"Total","cart.checkout":"CHECKOUT 🐾",
+        "cart.note.ars":"Free delivery for orders over $30.000",
+        "cart.note.usd":"Free delivery for orders over US$ 35",
+        "cart.empty":"Your basket is empty. Go pick a pizza!",
+        "toast.added":"Added to your basket!",
+        "kitty.badge":"KITTY ORIGINAL"
+      },
+      es: {
+        "k1.name":"Cat-erina Margherita","k1.desc":"Nuestra versión de la clásica — extra albahaca, amasada a mano. Purrfecta.","k1.badge":"KITTY ORIGINAL",
+        "k2.name":"Diavolo Furioso","k2.desc":"Salame picante, jalapeños y un toque de menta gatera. Trae el calor.","k2.badge":"KITTY ORIGINAL",
+        "k3.name":"Burger McKitty","k3.desc":"Carne, cheddar, pepinos y salsa especial sobre base de pizza. Sí, en serio.","k3.badge":"KITTY ORIGINAL",
+        "k4.name":"Sorpresa de Huerta","k4.desc":"Verduras + atún + un toque de crema. Aprobada por 5 de 5 gatitos.","k4.badge":"KITTY ORIGINAL",
+        "k5.name":"Postre Purr de Nutella","k5.desc":"Pizza dulce con chocolate, banana y azúcar impalpable.","k5.badge":"KITTY ORIGINAL",
+        "k6.name":"Mariscos Michi","k6.desc":"Pizza de mariscos: camarones, calamares, ajo, perejil. La favorita de los gatitos.","k6.badge":"KITTY ORIGINAL",
+        "r1.name":"Margherita","r1.desc":"Tomate, mozzarella, albahaca fresca. La original. Siempre funciona.",
+        "r2.name":"Pepperoni","r2.desc":"Pepperoni italiano clásico y mozzarella elástica.",
+        "r3.name":"Hawaiana","r3.desc":"Jamón, ananá, mozzarella. Sí, el ananá pertenece en la pizza.",
+        "r4.name":"Cuatro Quesos","r4.desc":"Mozzarella, parmesano, gorgonzola y provolone.",
+        "r5.name":"Pollo BBQ","r5.desc":"Pollo grillado, salsa BBQ, cebolla morada.",
+        "r6.name":"Napolitana","r6.desc":"Tomate, mozzarella, anchoas, orégano.",
+        "r7.name":"Diavola","r7.desc":"Salame picante, ají molido, mozzarella.",
+        "r8.name":"Salchicha Picante","r8.desc":"Salchicha italiana con ajíes y cebolla.",
+        "r9.name":"Jardín Veggie","r9.desc":"Morrones, champiñones, aceitunas, tomate, mozzarella.",
+        "r10.name":"Funghi","r10.desc":"Champiñones variados, mozzarella, ajo, tomillo.",
+        "r11.name":"Choclo y Cebolla","r11.desc":"Choclo dulce, cebolla caramelizada, mozzarella.",
+        "r12.name":"Banana Split","r12.desc":"Pizza dulce: banana, dulce de leche, chocolate blanco.",
+        "r13.name":"Frutilla Chocolate","r13.desc":"Frutillas frescas, chocolate amargo, base de queso crema.",
+        "delivery.eyebrow":"~ delivery de pizza ~",
+        "delivery.tagline":"Pizza caliente, entregada por gatitos muy serios. Rocket ya está en la moto.",
+        "delivery.search":"Buscar pizzas...","delivery.cart":"Carrito",
+        "delivery.noResults.title":"No hay pizzas","delivery.noResults.text":"Probá con otra búsqueda o categoría",
+        "cat.all":"Todas","cat.kitty":"🐾 Kitty Originals","cat.classic":"Clásicas","cat.spicy":"Picantes","cat.veggie":"Veggie","cat.sweet":"Dulces",
+        "cart.your":"Tu","cart.basket":"Carrito","cart.subtotal":"Subtotal","cart.shipping":"Delivery (por Rocket)","cart.total":"Total","cart.checkout":"PAGAR 🐾",
+        "cart.note.ars":"Delivery gratis en pedidos mayores a $30.000",
+        "cart.note.usd":"Delivery gratis en pedidos mayores a US$ 35",
+        "cart.empty":"Tu carrito está vacío. ¡Elegí una pizza!",
+        "toast.added":"¡Agregado al carrito!",
+        "kitty.badge":"KITTY ORIGINAL"
+      },
+      lolcat: {
+        "k1.name":"Cat-erina Margherita","k1.desc":"Owr take on a classic — xtra basil, hand-stretched. Purrfect.","k1.badge":"KITTY ORIGINAL",
+        "k2.name":"Diavolo Furioso","k2.desc":"Spicy salami, jalapeñoz, an a hint of catnip. Bringz teh heat.","k2.badge":"KITTY ORIGINAL",
+        "k3.name":"Burger McKitty","k3.desc":"Beef, cheddar, picklez & speshul sauce on a pizza base. Yes, realy.","k3.badge":"KITTY ORIGINAL",
+        "k4.name":"Garden Tuna Surprise","k4.desc":"Veggies + tuna + a touch of cream. Approv'd by 5 outta 5 kittehs.","k4.badge":"KITTY ORIGINAL",
+        "k5.name":"Nutella Purr Dessert","k5.desc":"Sweet pizza wif chocolate, banana, an powdered sugarz.","k5.badge":"KITTY ORIGINAL",
+        "k6.name":"Mariscos Michi","k6.desc":"Seafood pizza: shrimpz, calamariz, garlic, parsley. Kittehs fav.","k6.badge":"KITTY ORIGINAL",
+        "r1.name":"Margherita","r1.desc":"Tomato, mozzarella, fresh basil. Teh original. Always werkz.",
+        "r2.name":"Pepperoni","r2.desc":"Klassik italian pepperoni an stretchy mozzarella.",
+        "r3.name":"Hawaiian","r3.desc":"Ham, pineapple, mozzarella. Yes, pineapple belongz.",
+        "r4.name":"Four Cheezez","r4.desc":"Mozzarella, parmesan, gorgonzola, an provolone.",
+        "r5.name":"BBQ Chickenz","r5.desc":"Grilld chicken, BBQ sauce, red onion.",
+        "r6.name":"Napolitana","r6.desc":"Tomato, mozzarella, anchoviez, oregano.",
+        "r7.name":"Diavola","r7.desc":"Spicy salami, chili flakez, mozzarella.",
+        "r8.name":"Spicy Sausage","r8.desc":"Italian sausage wif chili pepperz an onionz.",
+        "r9.name":"Veggie Garden","r9.desc":"Bell pepperz, mushrooms, olivez, tomato, mozzarella.",
+        "r10.name":"Funghi","r10.desc":"Mixed mushrooms, mozzarella, garlic, thyme.",
+        "r11.name":"Corn & Onion","r11.desc":"Sweet corn, caramelized onion, mozzarella.",
+        "r12.name":"Banana Split","r12.desc":"Sweet pizza: banana, dulce de leche, white chocolate.",
+        "r13.name":"Strawberry Choc","r13.desc":"Fresh strawberriez, dark chocolate, cream cheez base.",
+        "delivery.eyebrow":"~ pizza deliveriez ~",
+        "delivery.tagline":"Hot pizza, delivrd by veri serious kittehs. Rocket iz on hiz moto.",
+        "delivery.search":"Search pizzaz...","delivery.cart":"Cart",
+        "delivery.noResults.title":"No pizzaz found","delivery.noResults.text":"Try diffrent search or category",
+        "cat.all":"All","cat.kitty":"🐾 Kitty Originals","cat.classic":"Klassiks","cat.spicy":"Spicy","cat.veggie":"Veggie","cat.sweet":"Sweetz",
+        "cart.your":"Ur","cart.basket":"Basket","cart.subtotal":"Subtotal","cart.shipping":"Deliveriez (by Rocket)","cart.total":"Total","cart.checkout":"CHECKOUTZ 🐾",
+        "cart.note.ars":"Free deliveriez 4 orderz over $30.000",
+        "cart.note.usd":"Free deliveriez 4 orderz over US$ 35",
+        "cart.empty":"Ur basket iz empty. Go pick a pizza!",
+        "toast.added":"Added 2 ur basket!",
+        "kitty.badge":"KITTY ORIGINAL"
+      }
+    };
+
+    // Currency config
+    const SHIPPING = {
+      ARS: { flat: 2500, freeOver: 30000, symbol: '$', format: (n) => '$' + n.toLocaleString('es-AR') },
+      USD: { flat: 3,    freeOver: 35,    symbol: 'US$', format: (n) => 'US$ ' + n.toFixed(2) }
+    };
+
+    let currency = localStorage.getItem('kp_currency') || 'ARS';
+    let cart = JSON.parse(localStorage.getItem('kp_cart') || '{}');
+    let currentCat = 'all';
+    let currentSearch = '';
+
+    function getCurrentShopLang() {
+      const lang = localStorage.getItem('kittys_lang') || 'en';
+      return SHOP_TRANS[lang] ? lang : 'en';
+    }
+
+    function dict() { return SHOP_TRANS[getCurrentShopLang()]; }
+
+    function priceOf(p) {
+      return currency === 'ARS' ? p.priceARS : p.priceUSD;
+    }
+
+    function fmtPrice(n) {
+      return SHIPPING[currency].format(n);
+    }
+
+    function saveCart() {
+      localStorage.setItem('kp_cart', JSON.stringify(cart));
+    }
+
+    // ═══ RENDER ═══
+    const grid = document.getElementById('productsGrid');
+    const noResults = document.getElementById('noResults');
+
+    function renderProducts() {
+      const d = dict();
+      // Filter
+      let filtered = products.filter(p => {
+        if (currentCat === 'kitty' && !p.kitty) return false;
+        if (currentCat !== 'all' && currentCat !== 'kitty' && p.cat !== currentCat) return false;
+        if (currentSearch) {
+          const name = (d[p.key + '.name'] || '').toLowerCase();
+          const desc = (d[p.key + '.desc'] || '').toLowerCase();
+          if (!name.includes(currentSearch) && !desc.includes(currentSearch)) return false;
+        }
+        return true;
+      });
+
+      // Clear existing product cards (keep noResults div)
+      Array.from(grid.querySelectorAll('.product-card')).forEach(el => el.remove());
+
+      if (filtered.length === 0) {
+        noResults.style.display = '';
+        return;
+      }
+      noResults.style.display = 'none';
+
+      filtered.forEach(p => {
+        const name = d[p.key + '.name'] || p.key;
+        const desc = d[p.key + '.desc'] || '';
+        const card = document.createElement('article');
+        card.className = 'product-card';
+        const badge = p.kitty ? `<span class="product-badge kitty">${d['kitty.badge']}</span>` : '';
+        card.innerHTML = `
+          ${badge}
+          <div class="product-emoji">${p.emoji}</div>
+          <h3 class="product-name">${name}</h3>
+          <p class="product-desc">${desc}</p>
+          <div class="product-footer">
+            <div class="product-price">${fmtPrice(priceOf(p))}</div>
+            <button class="add-to-cart" data-add="${p.id}">${getCurrentShopLang() === 'es' ? 'AGREGAR' : (getCurrentShopLang() === 'lolcat' ? 'ADDZ' : 'ADD')} +</button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // ═══ CART OPS ═══
+    function addToCart(id) {
+      cart[id] = (cart[id] || 0) + 1;
+      saveCart();
+      renderCart();
+      bumpCount();
+      showToast();
+    }
+    function changeQty(id, delta) {
+      cart[id] = (cart[id] || 0) + delta;
+      if (cart[id] <= 0) delete cart[id];
+      saveCart();
+      renderCart();
+    }
+    function removeItem(id) {
+      delete cart[id];
+      saveCart();
+      renderCart();
+    }
+    function bumpCount() {
+      const el = document.getElementById('cartCount');
+      el.classList.remove('bump');
+      void el.offsetWidth;
+      el.classList.add('bump');
+    }
+
+    const cartItemsEl = document.getElementById('cartItems');
+    const cartCountEl = document.getElementById('cartCount');
+    const checkoutBtn = document.getElementById('checkoutBtn');
+
+    function renderCart() {
+      const d = dict();
+      const ids = Object.keys(cart);
+      const totalQty = ids.reduce((s, id) => s + cart[id], 0);
+      cartCountEl.textContent = totalQty;
+
+      cartItemsEl.innerHTML = '';
+      if (ids.length === 0) {
+        cartItemsEl.innerHTML = `
+          <div class="cart-empty">
+            <span class="big-emoji">😿</span>
+            <p>${d['cart.empty']}</p>
+          </div>`;
+        checkoutBtn.disabled = true;
+      } else {
+        ids.forEach(id => {
+          const p = products.find(x => x.id === id);
+          if (!p) return;
+          const name = d[p.key + '.name'] || p.key;
+          const qty = cart[id];
+          const unit = priceOf(p);
+          const lineTotal = unit * qty;
+          const item = document.createElement('div');
+          item.className = 'cart-item';
+          item.innerHTML = `
+            <div class="cart-item-img">${p.emoji}</div>
+            <div>
+              <div class="cart-item-name">${name}</div>
+              <div class="cart-item-price">${fmtPrice(unit)} × ${qty} = ${fmtPrice(lineTotal)}</div>
+              <div class="cart-item-controls">
+                <button class="qty-btn" data-qty="-" data-id="${id}">−</button>
+                <span class="qty-value">${qty}</span>
+                <button class="qty-btn" data-qty="+" data-id="${id}">+</button>
+              </div>
+            </div>
+            <button class="cart-item-remove" data-remove="${id}" aria-label="Remove">✕</button>
+          `;
+          cartItemsEl.appendChild(item);
+        });
+        checkoutBtn.disabled = false;
+      }
+
+      const subtotal = ids.reduce((s, id) => {
+        const p = products.find(x => x.id === id);
+        return s + (p ? priceOf(p) * cart[id] : 0);
+      }, 0);
+      const ship = SHIPPING[currency];
+      const shipping = subtotal === 0 ? 0 : (subtotal >= ship.freeOver ? 0 : ship.flat);
+      const total = subtotal + shipping;
+      document.getElementById('cartSubtotal').textContent = fmtPrice(subtotal);
+      document.getElementById('cartShipping').textContent = subtotal === 0 ? fmtPrice(0) : (shipping === 0 ? 'FREE 🐾' : fmtPrice(shipping));
+      document.getElementById('cartTotal').textContent = fmtPrice(total);
+
+      // Update note
+      document.getElementById('cartNote').textContent = d['cart.note.' + currency.toLowerCase()];
+    }
+
+    // ═══ EVENT WIRING ═══
+    grid.addEventListener('click', e => {
+      const btn = e.target.closest('[data-add]');
+      if (btn) addToCart(btn.dataset.add);
+    });
+
+    cartItemsEl.addEventListener('click', e => {
+      const qtyBtn = e.target.closest('[data-qty]');
+      const removeBtn = e.target.closest('[data-remove]');
+      if (qtyBtn) changeQty(qtyBtn.dataset.id, qtyBtn.dataset.qty === '+' ? 1 : -1);
+      if (removeBtn) removeItem(removeBtn.dataset.remove);
+    });
+
+    // Drawer open/close
+    const drawer = document.getElementById('cartDrawer');
+    const overlay = document.getElementById('cartOverlay');
+    document.getElementById('cartToggle').addEventListener('click', () => {
+      drawer.classList.add('open');
+      overlay.classList.add('open');
+    });
+    document.getElementById('cartClose').addEventListener('click', () => {
+      drawer.classList.remove('open');
+      overlay.classList.remove('open');
+    });
+    overlay.addEventListener('click', () => {
+      drawer.classList.remove('open');
+      overlay.classList.remove('open');
+    });
+
+    // Currency toggle
+    document.querySelectorAll('.cur-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.cur === currency);
+      b.addEventListener('click', () => {
+        currency = b.dataset.cur;
+        localStorage.setItem('kp_currency', currency);
+        document.querySelectorAll('.cur-btn').forEach(x => x.classList.toggle('active', x.dataset.cur === currency));
+        renderProducts();
+        renderCart();
+      });
+    });
+
+    // Category filter
+    document.querySelectorAll('.cat-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        currentCat = pill.dataset.cat;
+        renderProducts();
+      });
+    });
+
+    // Search
+    document.getElementById('searchInput').addEventListener('input', e => {
+      currentSearch = e.target.value.toLowerCase().trim();
+      renderProducts();
+    });
+
+    // Checkout (demo)
+    checkoutBtn.addEventListener('click', () => {
+      const lang = getCurrentShopLang();
+      const msgs = {
+        en: 'Order received! Our cats are preparing your pizza. Rocket is on his way. (This is a demo — no real charge made.)',
+        es: '¡Pedido recibido! Los gatitos están preparando tu pizza. Rocket ya está en camino. (Esto es una demo — no se realizó ningún cargo.)',
+        lolcat: 'Order rezeevd! Owr kittehz iz preparin ur pizza. Rocket iz on hiz wai. (Dis iz demo — no reel chargez.)'
+      };
+      alert(msgs[lang] || msgs.en);
+      cart = {};
+      saveCart();
+      renderCart();
+      drawer.classList.remove('open');
+      overlay.classList.remove('open');
+    });
+
+    // Toast
+    let toastTimer;
+    function showToast() {
+      const toast = document.getElementById('toast');
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
+    }
+
+    // ═══ INIT ═══
+    // Re-render when language changes (intercept setLang)
+    const _origSetLang = window.setLang;
+    if (_origSetLang) {
+      window.setLang = function(l) {
+        _origSetLang(l);
+        renderProducts();
+        renderCart();
+      };
+    }
+
+    // Initial render — wait a tick for i18n.js to settle
+    setTimeout(() => {
+      renderProducts();
+      renderCart();
+    }, 100);
+  </script>
+</body>
+</html>

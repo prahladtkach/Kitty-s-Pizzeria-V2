@@ -25,41 +25,6 @@ Official repo for *Kitty's Pizzeria* — a fictional pizzeria website built as a
 
 ---
 
-## 📁 Estructura de archivos
-
-```
-kittys_pizzeria/
-├── index.html              # Homepage
-├── index.css               # Estilos globales + homepage
-├── menu.html               # Página de menú
-├── menu.css                # Estilos del menú
-├── about.html              # Página About con historia + team
-├── about.css               # Estilos del about
-├── i18n.js                 # Sistema de traducciones (3 idiomas)
-├── script.js               # Contador stats + pizza spin acumulativo
-├── README.md               # Este archivo
-└── images/
-    ├── KittyPizzeriaLogo.png    # Logo (PNG por mejor compresión de transparencia)
-    ├── KittyPizzeriaIcon.png    # Favicon
-    ├── pizza.webp                # Hero (75% más liviano que JPG)
-    ├── kitty_chef.webp           # About hero (38% más liviano que JPG)
-    └── [versiones .jpg de fallback]
-```
-
----
-
-## 🚀 Cómo correrlo
-
-```bash
-git clone https://github.com/prahladtkach/Kitty-s-Pizzeria.git
-cd Kitty-s-Pizzeria
-# Abrir index.html en el navegador, o:
-python3 -m http.server 8000
-# Visitar http://localhost:8000
-```
-
----
-
 ## 🎨 Sistema de diseño
 
 - **Display font**: Bagel Fat One (Google Fonts) — gorda, redondeada, perfecta para pizzería
@@ -82,7 +47,7 @@ El idioma se persiste en `localStorage` como `kittys_lang`. Default: `en`.
 
 Kitty's Pizzeria forma parte del universo "Kitty's", un set de proyectos lúdicos en GitHub Pages:
 - [Kitty's Bike Fix Shop](https://prahladtkach.github.io/Kitty-s-Bike-Fix-Shup-v2/)
-- Kitty's Pizzeria
+- [Kitty's Pizzeria](https://prahladtkach.github.io/Kitty-s-Bike-Fix-Shup-v2/)
 - (more soon)
 
 ---
